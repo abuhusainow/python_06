@@ -37,7 +37,7 @@ class NumericProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: int | float | list[int | float]) -> None:
         if not self.validate(data):
             raise ValueError("Improper numeric Data")
         if isinstance(data, list):
@@ -58,7 +58,7 @@ class TextProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: str | list[str]) -> None:
         if not self.validate(data):
             raise ValueError("Improper string Data")
         if isinstance(data, list):
@@ -77,7 +77,7 @@ class LogProcessor(DataProcessor):
                 if not isinstance(value, str) or not value:
                     return False
             return True
-        
+
         elif isinstance(data, list):
             if not data:
                 return False
@@ -92,7 +92,7 @@ class LogProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise ValueError("Invalid Dict Data")
         if isinstance(data, list):
@@ -113,7 +113,7 @@ def main() -> None:
     print(f" Trying to validate input 'Hello': {numeric.validate('Hello')}")
     print(" Test invalid ingestion of string 'foo' without prior validation:")
     try:
-        numeric.ingest("foo")
+        numeric.ingest("foo")  # type: ignore[arg-type]
     except ValueError as e:
         print(f" Got exception: {e}")
 
@@ -151,6 +151,7 @@ def main() -> None:
     for _ in range(2):
         rank, value = log.output()
         print(f" Log entry {rank}: {value}")
+
 
 if __name__ == "__main__":
     main()
