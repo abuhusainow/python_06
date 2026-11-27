@@ -27,7 +27,7 @@ class TransformCapability(ABC):
         pass
 
 
-class Flamign(Creature):
+class Flameling(Creature):
     def __init__(self) -> None:
         super().__init__("Flameling", "Fire")
 
