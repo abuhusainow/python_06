@@ -31,6 +31,7 @@ class NumericProcessor(DataProcessor):
         elif isinstance(data, list):
             for num in data:
                 #  De Morganische Gesetz - Wenn Gegenteil getestet wird, dann
+                # [eine Aussage negiert wird,..]
                 #  wird aus >and< ein >or<
                 if isinstance(num, bool) or not isinstance(num, (int, float)):
                     return False
@@ -129,8 +130,9 @@ def main() -> None:
     print("\nTesting Text Processor...")
     print(f" Trying to validate input '42': {text.validate(42)}")
 
-    print(" Processing data: ['Hello', 'Nexus', 'World']")
-    text.ingest(["Hello", "Nexus", "World"])
+    txt = ["Hello", "Nexus", "World"]
+    print(f" Processing data: {txt}")
+    text.ingest(txt)
     print(" Extracting 1 values...")
     rank, value = text.output()
     print(f" Text value {rank}: {value}")
