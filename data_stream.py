@@ -130,7 +130,7 @@ class DataStream:
         for proc in self._processors:
             remaining_tickets = len(proc._ticket)
             total_tickets = proc._pos + remaining_tickets
-            name = type(proc).__name__.replace("Processor", " Processor")
+            name = proc.__class__.__name__.replace("Processor", " Processor")
             print(
                 f"{name}: total {total_tickets} items processed,",
                 f"remaining {remaining_tickets} on processor"
