@@ -42,6 +42,7 @@ class Pyrodon(Creature):
     def attack(self) -> str:
         return f"{self.name} uses Flamethrower!"
 
+
 class Shiftling(Creature, TransformCapability):
     def __init__(self) -> None:
         Creature.__init__(self, "Shiftling", "Normal")
@@ -60,6 +61,7 @@ class Shiftling(Creature, TransformCapability):
         self._transformed = False
         return f"{self.name} return to normal."
 
+
 class Morphagon(Creature, TransformCapability):
     def __init__(self) -> None:
         Creature.__init__(self, "Morphagon", "Normal/Dragon")
@@ -68,7 +70,7 @@ class Morphagon(Creature, TransformCapability):
     def attack(self) -> str:
         if self._transformed:
             return f"{self.name} unleashes a devatating morph strike!"
-        reutrn f"{self.name} attacks nromally."
+        return f"{self.name} attacks nromally."
 
     def transform(self) -> str:
         self._transformed = True
